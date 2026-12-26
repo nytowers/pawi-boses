@@ -1,0 +1,392 @@
+{
+ "p|ang galing mong makinig": [
+  "Ang galing mong makinig!",
+  1.0,
+  "Ang galing mong makinig!"
+ ],
+ "p|limang alimango": [
+  "Limang alimango!",
+  1.0,
+  "Limang Alimango!"
+ ],
+ "k|ngayon lima na ang dagdag": [
+  "Ngayon, lima na ang dagdag!",
+  1.0,
+  "Ngayon, lima na ang dagdag!"
+ ],
+ "k|huwag sa tiyan": [
+  "Huwag sa tiyan!",
+  0.55,
+  "Wok satchan!"
+ ],
+ "k|ulit ulit pindutin mo pa ako": [
+  "Ulit! Ulit! Pindutin mo pa ako!",
+  0.91,
+  "Ulit! Ulit! Bindutan mo pa ako!"
+ ],
+ "p|saging magkapares": [
+  "Saging! Magkapares!",
+  0.9,
+  "Saging! Makapanes!"
+ ],
+ "p|na": [
+  "Na!",
+  1.0,
+  "Na!"
+ ],
+ "p|nasaan ang kama": [
+  "Nasaan ang kama?",
+  0.93,
+  "Nasang anang kama?"
+ ],
+ "p|apat na alimango": [
+  "Apat na alimango!",
+  0.93,
+  "Apat na alimangong!"
+ ],
+ "p|alin ang mas kaunti": [
+  "Alin ang mas kaunti?",
+  0.88,
+  "Alin ang maskaonte!"
+ ],
+ "k|nakakakiliti": [
+  "Nakakakiliti!",
+  1.0,
+  "Naka-kakiliti!"
+ ],
+ "p|puff": [
+  "Puff!",
+  1.0,
+  "Puff!"
+ ],
+ "p|malaking ef at maliit na ef magkapares": [
+  "Malaking ef at maliit na ef! Magkapares!",
+  0.9,
+  "Malakang f at maliit na f! Mog ka pa res!"
+ ],
+ "p|ha": [
+  "Ha!",
+  1.0,
+  "Ha!"
+ ],
+ "p|nasaan ang manok": [
+  "Nasaan ang manok?",
+  1.0,
+  "Nasaan ang manok?"
+ ],
+ "k|tasa": [
+  "Tasa!",
+  0.75,
+  "Dasa!"
+ ],
+ "p|nasaan ang kulay berde": [
+  "Nasaan ang kulay berde?",
+  0.95,
+  "Nasaan ang kulay verde?"
+ ],
+ "p|labimpito labingwalo labinsiyam dalawampu": [
+  "Labimpito, labingwalo, labinsiyam, dalawampu!",
+  0.94,
+  "Labing pito, labing walao, labing siyam, dalawampu!"
+ ],
+ "k|gumagana": [
+  "Gumagana!",
+  1.0,
+  "Gumagana!"
+ ],
+ "k|ang lambot at ang init": [
+  "Ang lambot at ang init!",
+  1.0,
+  "Ang lambot at ang init."
+ ],
+ "p|bahay magkapares": [
+  "Bahay! Magkapares!",
+  0.9,
+  "Bahaya! Makkapares!"
+ ],
+ "p|ni": [
+  "Ni!",
+  1.0,
+  "Ni!"
+ ],
+ "p|naiiba ang bangka": [
+  "Naiiba ang bangka!",
+  0.93,
+  "Na ibang bangka!"
+ ],
+ "k|putak putak": [
+  "Putak, putak!",
+  0.89,
+  "Puta! Puta!"
+ ],
+ "p|sa el nagsisimula ang lapis": [
+  "Sa el nagsisimula ang lapis.",
+  0.96,
+  "Sa'il nagsisimula ang lapis."
+ ],
+ "p|ilan ang siyam at siyam": [
+  "Ilan ang siyam at siyam?",
+  0.83,
+  "Ilan ang sham at sham!"
+ ],
+ "p|tapos nakakita siya ng higanteng saging": [
+  "Tapos, nakakita siya ng higanteng saging!",
+  1.0,
+  "Tapos! Nakakita siya ng Higanteng Saging!"
+ ],
+ "k|yehey naisulat mo": [
+  "Yehey! Naisulat mo!",
+  1.0,
+  "Yehey! Na-isulat mo!"
+ ],
+ "p|ahas yan": [
+  "Ahas 'yan!",
+  1.0,
+  "Ahasyan!"
+ ],
+ "p|pantig na lang yan": [
+  "Pantig na lang 'yan.",
+  0.9,
+  "Paantik na lang yan!"
+ ],
+ "p|naiiba ang bulaklak": [
+  "Naiiba ang bulaklak!",
+  0.88,
+  "Na iba ang gulakla!"
+ ],
+ "p|kumatok sa parisukat": [
+  "Kumatok sa parisukat!",
+  0.94,
+  "Kumatok sa pari sokat!"
+ ],
+ "k|nagawa natin yehey": [
+  "Nagawa natin! Yehey!",
+  1.0,
+  "Nagawa natin! Yehey!"
+ ],
+ "k|ikaw ikaw yehey kaibigan": [
+  "Ikaw! Ikaw! Yehey, kaibigan!",
+  0.82,
+  "Ikaw! Ikaw! Yay! Kayigan!"
+ ],
+ "k|unga": [
+  "Unga!",
+  0.75,
+  "Onga!"
+ ],
+ "p|matutulis na bundok taas baba taas baba": [
+  "Matutulis na bundok! Taas, baba, taas, baba!",
+  0.95,
+  "Matutulis na bunto! Taas baba! Taas baba!"
+ ],
+ "p|itlog yan": [
+  "Itlog 'yan!",
+  0.93,
+  "Itlogan!"
+ ],
+ "p|nasaan ang bus": [
+  "Nasaan ang bus?",
+  0.92,
+  "Niasan ang bus?"
+ ],
+ "p|labinganim yan": [
+  "Labing-anim 'yan.",
+  1.0,
+  "Labing animyan!"
+ ],
+ "p|parisukat": [
+  "Parisukat!",
+  0.89,
+  "Parasukat!"
+ ],
+ "p|nasaan ang dalawa": [
+  "Nasaan ang dalawa?",
+  0.94,
+  "Nihasaan ang dalawa."
+ ],
+ "p|dalawampu tatlumpu apatnapu limampu": [
+  "Dalawampu, tatlumpu, apatnapu, limampu!",
+  0.97,
+  "Salawampu! Tatlumpu! Apatnapu! Limampu!"
+ ],
+ "p|bolpen tinta ang luha niya": [
+  "Bolpen! Tinta ang luha niya!",
+  0.8,
+  "Upen! Tantang luhanya!"
+ ],
+ "p|dyey dyey jeepney": [
+  "dyey! dyey, jeepney!",
+  0.67,
+  "Diya! Di, Jeepny!"
+ ],
+ "p|ulap yan": [
+  "Ulap 'yan!",
+  1.0,
+  "Ula Pyan!"
+ ],
+ "p|nasaan ang libro": [
+  "Nasaan ang libro?",
+  0.89,
+  "Nesaan ng libro!"
+ ],
+ "p|labingwalo yan": [
+  "Labingwalo 'yan.",
+  0.92,
+  "Labing valoyan!"
+ ],
+ "p|tatsulok": [
+  "Tatsulok!",
+  0.75,
+  "Tatsalak!"
+ ],
+ "p|nasaan ang pito": [
+  "Nasaan ang pito?",
+  1.0,
+  "Nasaan ang pito!"
+ ],
+ "p|nagsisimula sila sa letrang bi": [
+  "Nagsisimula sila sa letrang bi!",
+  0.94,
+  "Nagsisimula sila sa Letrang Bay!"
+ ],
+ "k|oink": [
+  "Oink!",
+  1.0,
+  "Oink!"
+ ],
+ "p|zi zi zebra": [
+  "zi! zi, zebra!",
+  0.56,
+  "Si! Si! Sibra!"
+ ],
+ "p|ubas": [
+  "Ubas!",
+  1.0,
+  "Ubas!"
+ ],
+ "p|nasaan ang isda": [
+  "Nasaan ang isda?",
+  0.96,
+  "Nasa nangis da!"
+ ],
+ "p|labinsiyam yan": [
+  "Labinsiyam 'yan.",
+  1.0,
+  "Labin siyamyan!"
+ ],
+ "p|limang bula": [
+  "Limang bula!",
+  0.9,
+  "Limang! Bola!"
+ ],
+ "p|nasaan ang apat": [
+  "Nasaan ang apat?",
+  0.96,
+  "Nasanang apat?"
+ ],
+ "p|nasa ibabaw ng mesa": [
+  "Nasa ibabaw ng mesa!",
+  0.85,
+  "Na sa ibabo nang nesa!"
+ ],
+ "p|hello haring araw": [
+  "Hello, haring araw!",
+  0.8,
+  "Hello, Herring Aro!"
+ ],
+ "p|walo magkapares": [
+  "Walo! Magkapares!",
+  0.96,
+  "Walo! Makapares!"
+ ],
+ "p|pantig na wan yan": [
+  "Pantig na wan 'yan.",
+  0.93,
+  "Pantik na wanyan!"
+ ],
+ "p|nasaan ang bola": [
+  "Nasaan ang bola?",
+  0.96,
+  "Nasanang bola?"
+ ],
+ "p|labinlima yan": [
+  "Labinlima 'yan.",
+  1.0,
+  "Labin lima yan!"
+ ],
+ "p|limang kabibe": [
+  "Limang kabibe!",
+  1.0,
+  "Limang kabibe!"
+ ],
+ "p|nasaan ang siyam": [
+  "Nasaan ang siyam?",
+  0.89,
+  "Nasaan ang sham!"
+ ],
+ "p|nasa ilalim ng mesa ang pusa": [
+  "Nasa ilalim ng mesa ang pusa!",
+  0.96,
+  "Nasa alalim ng mesa ang pusa!"
+ ],
+ "k|aray ang init ang init": [
+  "Aray! Ang init! Ang init!",
+  0.94,
+  "Arap! Ang init! Ang init!"
+ ],
+ "p|malaking en at maliit na en magkapares": [
+  "Malaking en at maliit na en! Magkapares!",
+  0.92,
+  "Malaking in at malit nain! Magkapares!"
+ ],
+ "p|hanapin ang ging": [
+  "Hanapin ang ging!",
+  0.96,
+  "Hanapin ang gin!"
+ ],
+ "p|nasaan ang tasa": [
+  "Nasaan ang tasa?",
+  0.87,
+  "Nasa ng tasa?"
+ ],
+ "p|labimpito yan": [
+  "Labimpito 'yan.",
+  0.92,
+  "Labin pito yan!"
+ ],
+ "p|apat na kabibe": [
+  "Apat na kabibe!",
+  1.0,
+  "Apat nakabibe!"
+ ],
+ "p|nasaan ang anim": [
+  "Nasaan ang anim?",
+  0.96,
+  "Nasan ang anim?"
+ ],
+ "k|sapatos sa ulo ko": [
+  "Sapatos sa ulo ko!",
+  0.96,
+  "sapato sa ulo ko!"
+ ],
+ "p|malambot na ulap": [
+  "Malambot na ulap!",
+  0.96,
+  "Malambot na ula!"
+ ],
+ "p|malaking em at maliit na em magkapares": [
+  "Malaking em at maliit na em! Magkapares!",
+  0.94,
+  "Malaking emat mali et na em, magkapanes!"
+ ],
+ "p|da": [
+  "Da!",
+  0.8,
+  "Daa!"
+ ],
+ "p|nasaan ang payong": [
+  "Nasaan ang payong?",
+  0.9,
+  "Nasa na nangbayong!"
+ ]
+}
