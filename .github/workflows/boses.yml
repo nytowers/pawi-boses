@@ -1,0 +1,170 @@
+# Gumagawa ng boses na Tagalog nina Pawi at Kiko (VoxCPM2).
+# Tatakbo kapag may bagong linya, o kapag pinindot ang Run workflow sa Actions. Ang kulang lang ang ginagawa.
+name: Boses na Tagalog
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - lines-tl.json
+      - boses.py
+      - requirements.txt
+      - mga-karakter/*.mp3
+      - .github/workflows/boses.yml
+
+concurrency:
+  group: boses
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  HF_HOME: /home/runner/hf
+  HF_HUB_DISABLE_XET: '1'
+  VOXCPM: 300e4260b509066151d623dc9c0aa922cf82232b
+
+jobs:
+  handa:
+    name: Paghahanda
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      bahagi: ${{ steps.kulang.outputs.bahagi }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Kunin at itabi ang napiling boses nina Pawi at Kiko
+        id: karakter
+        run: |
+          sabi=$(python3 karakter.py)
+          echo "$sabi"
+          echo "meron=${sabi##*$'\n'}" >> "$GITHUB_OUTPUT"
+          bash itabi.sh 'Ang boses nina Pawi at Kiko' mga-karakter
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: I-install ang VoxCPM2
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+          pip install -q --no-deps "voxcpm @ git+https://github.com/OpenBMB/VoxCPM@$VOXCPM"
+          python -c 'from voxcpm import VoxCPM; import torch, transformers; print("torch", torch.__version__, "transformers", transformers.__version__)'
+          df -h / | tail -1; free -g | sed -n 2p; lscpu | grep 'Model name'; nproc
+      - uses: actions/cache@v5
+        with:
+          path: /home/runner/hf
+          key: voxcpm2-whisper-small
+      - name: Kunin ang mga model
+        run: python -c "from huggingface_hub import snapshot_download as s; s('openbmb/VoxCPM2'); s('Systran/faster-whisper-small')"
+      - name: Subukan sa ilang linya
+        if: steps.karakter.outputs.meron == 'HANDA'
+        run: |
+          python -u boses.py --pawi 0 --kiko 0 --suri --una 6 --labas boses 2>&1 | tr '\r' '\n'
+          cat boses/suri-1.json
+          mkdir -p bago && git ls-files --others --exclude-standard boses | { grep mp3 || true; } | xargs -r -d '\n' cp -t bago
+          cp boses/suri-1.json bago/suri-1000.json
+      - uses: actions/upload-artifact@v6
+        if: steps.karakter.outputs.meron == 'HANDA'
+        with:
+          name: linya-una
+          path: bago
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Alin ang kulang
+        id: kulang
+        if: steps.karakter.outputs.meron == 'HANDA'
+        run: |
+          sabi=$(python boses.py --pawi 0 --kiko 0 --labas boses --listahan)
+          echo "$sabi"
+          letra=$(grep -oP '\d+(?= letra)' <<< "$sabi")
+          n=$(( (letra + 2499) / 2500 ))
+          echo "bahagi=$(seq 1 $(( n > 18 ? 18 : n )) | jq -cs .)" >> "$GITHUB_OUTPUT"
+      - name: Gumawa ng mapagpipilian, kung wala na sa demo ang mga boses
+        if: steps.karakter.outputs.meron == 'WALA'
+        run: |
+          python -u boses.py --subok --ilan 4 --labas subok
+          mkdir -p mga-karakter/pagpipilian
+          for f in subok/mga-sample/*.wav; do ffmpeg -y -loglevel error -i "$f" -b:a 128k "mga-karakter/pagpipilian/$(basename "${f%.wav}").mp3"; done
+          bash itabi.sh 'Mapagpipiliang boses' mga-karakter
+          echo '::warning::Wala na sa demo ang mga napiling boses. Pumili sa mga-karakter/pagpipilian, at kopyahin sa mga-karakter bilang pawi.mp3 at kiko.mp3.'
+
+  gawa:
+    name: Mga linya
+    needs: handa
+    if: needs.handa.outputs.bahagi != '' && needs.handa.outputs.bahagi != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        bahagi: ${{ fromJSON(needs.handa.outputs.bahagi) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: linya-una
+          merge-multiple: true
+          path: boses
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: I-install ang VoxCPM2
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+          pip install -q --no-deps "voxcpm @ git+https://github.com/OpenBMB/VoxCPM@$VOXCPM"
+      - uses: actions/cache/restore@v5
+        id: model
+        with:
+          path: /home/runner/hf
+          key: voxcpm2-whisper-small
+      - name: Gawin ang mga boses
+        timeout-minutes: 330
+        env:
+          HF_HUB_OFFLINE: ${{ steps.model.outputs.cache-hit == 'true' && '1' || '0' }}
+        run: python -u boses.py --pawi 0 --kiko 0 --suri --bahagi ${{ matrix.bahagi }}/${{ strategy.job-total }} --labas boses 2>&1 | tr '\r' '\n'
+      - name: Ipunin ang bago
+        if: always()
+        run: |
+          mkdir -p bago && git ls-files --others --exclude-standard boses | { grep mp3 || true; } | xargs -r -d '\n' cp -t bago
+          cp boses/suri-${{ matrix.bahagi }}.json bago/ || true
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: linya-${{ matrix.bahagi }}
+          path: bago
+          retention-days: 3
+          if-no-files-found: ignore
+
+  ilagay:
+    name: Itabi ang mga natapos
+    needs: [handa, gawa]
+    if: ${{ !cancelled() && needs.handa.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: linya-*
+          merge-multiple: true
+          path: boses
+      - name: Ilista at i-save
+        run: |
+          python3 -c 'import numpy' 2> /dev/null || pip install -q --break-system-packages numpy
+          if [ -f suri.json ]; then cp suri.json boses/suri-0.json; fi
+          if [ -f mga-karakter/pawi.mp3 ]; then python3 boses.py --pawi 0 --kiko 0 --labas boses --listahan; fi
+          if [ -f boses/suri.json ]; then mv boses/suri.json suri.json; fi
+          rm -f boses/suri-*.json
+          bash itabi.sh 'Mga boses na Tagalog nina Pawi at Kiko' boses suri.json
