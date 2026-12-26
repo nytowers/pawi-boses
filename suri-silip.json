@@ -1,0 +1,32 @@
+{
+ "p|kumusta ako si pawi": [
+  "Kumusta! Ako si Pawi!",
+  0.91,
+  "Kumusta! Ako si Pawee!"
+ ],
+ "k|at ako si kiko": [
+  "At ako si Kiko!",
+  0.91,
+  "Ah, ako si Kiko!"
+ ],
+ "k|klak klak": [
+  "Klak, klak!",
+  0.0,
+  "One, two..."
+ ],
+ "p|ilang taon ka na": [
+  "Ilang taon ka na?",
+  0.93,
+  "Dilang taong kana!"
+ ],
+ "p|gusto mo bang maglaro": [
+  "Gusto mo bang maglaro?",
+  0.94,
+  "Gusto mo bang baglaro?"
+ ],
+ "p|ano ang gusto mong laruin": [
+  "Ano ang gusto mong laruin?",
+  1.0,
+  "Ano ang gusto mong laruin?"
+ ]
+}
