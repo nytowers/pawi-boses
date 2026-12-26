@@ -17,6 +17,7 @@ Iba pa:
     --sigurado            kung may garalgal: mas mabagal pero mas malinis (para sa lumang GPU gaya ng T4)
     --bahagi 3/16         ang ikatlo lang sa 16 na hati, para sa maraming makina nang sabay
     --suri                pakikinggan ng Whisper ang bawat linya, at uulitin ang mali ang basa (pip install faster-whisper)
+    --ulit FILE.json      gawin ulit ang mga linyang nakalista rito ang id, sa ibang paraan
     --listahan            listahan lang ang gagawin mula sa mga nagawa na, walang bagong boses
     --labas FOLDER        kung saan ilalagay (kung wala: ../../pawi/audio/voice-tl)
 
@@ -201,11 +202,11 @@ class Boses:
         wav = self.model.generate(text=f'({how}){words}', cfg_value=2.0, inference_timesteps=10, **extra)
         return np.asarray(wav, dtype=np.float32).reshape(-1)
 
-    def careful(self, words, how, voice, ear=None, who='p'):
+    def careful(self, words, how, voice, ear=None, who='p', seeds=(1, 2, 3)):
         """Tries again when a line is much too short or much too long, or when other words are heard: then something was left out or made up.
         Gives the best recording and what was heard in it. None when nothing came out."""
         best, off, note = None, 1e9, None
-        for seed in (1, 2, 3):
+        for seed in seeds:
             x = self.say(words, how, voice, seed)
             if not self.sound(x):
                 continue
@@ -214,7 +215,10 @@ class Boses:
             like, heard = ear.listen(x, self.rate, words, how) if ear else (1, '')
             if m + 4 * (1 - like) < off:
                 best, off, note = x, m + 4 * (1 - like), [round(like, 2), heard]
-            if m < 2.2 and (not ear or ear.fine(like, words, who)):
+            if len(seeds) > 3:  # it was wrong before, so now only a really good one will do
+                if ear and like >= 0.9 and m < 1.6:
+                    break
+            elif m < 2.2 and (not ear or ear.fine(like, words, who)):
                 break
         return best, note
 
@@ -279,6 +283,7 @@ def main():
     a.add_argument('--sigurado', action='store_true')
     a.add_argument('--bahagi', default='1/1')
     a.add_argument('--suri', action='store_true')
+    a.add_argument('--ulit', default='')
     a.add_argument('--listahan', action='store_true')
     a.add_argument('--labas', default='')
     o = a.parse_args()
@@ -321,7 +326,8 @@ def main():
         lines.append(l)
     if o.una:
         lines = lines[:o.una]
-    todo, heard = [l for l in lines if not (out / l['file']).exists()], {}
+    again = set(json.loads(pathlib.Path(o.ulit).read_text('utf-8'))) if o.ulit else set()
+    todo, heard = [l for l in lines if l['id'] in again or not (again or (out / l['file']).exists())], {}
     print(f'{len(lines)} linya, {len(todo)} ang gagawin.', flush=True)
 
     def write_list():
@@ -352,7 +358,7 @@ def main():
         # A very short line sounds better in company: a few with the same feeling are said in one go, and then cut apart.
         groups, waiting = [], {}
         for l in todo:
-            if len(l['words']) > 18 or not re.fullmatch(r'[^.!?,]+[.!?]', l['words']):
+            if l['id'] in again or len(l['words']) > 18 or not re.fullmatch(r'[^.!?,]+[.!?]', l['words']):
                 groups.append([l])
                 continue
             g = waiting.get((l['who'], l['feel']))
@@ -371,13 +377,15 @@ def main():
             who, (how, loud) = g[0]['who'], FEEL[g[0]['feel']]
             x, note = b.say(' ... '.join(l['words'] for l in g), how, voice[who]) if len(g) > 1 else None, None
             parts = split(x, len(g), b.rate) if x is not None and b.sound(x) else None
+            if parts and any(miss(p, b.rate, l['words']) > 2 for p, l in zip(parts, g)):
+                parts = None  # cut in the wrong place
             if parts and ear:
                 words = ' '.join(l['words'] for l in g)
                 note = ear.listen(x, b.rate, words, how)
                 parts = parts if ear.fine(note[0], words, who) else None
                 note = [round(note[0], 2), note[1]]
             for i, l in enumerate(g):
-                one, one_note = (parts[i], note) if parts else b.careful(l['words'], how, voice[who], ear, who)
+                one, one_note = (parts[i], note) if parts else b.careful(l['words'], how, voice[who], ear, who, (4, 5, 6, 7) if l['id'] in again else (1, 2, 3))
                 if one is None:
                     empty += 1
                     if empty > 20 and empty > done / 4:
