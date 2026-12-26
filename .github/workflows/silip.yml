@@ -1,0 +1,44 @@
+# Inilalagay agad sa repo ang mga linyang tapos na, habang ginagawa pa ang iba.
+name: Silip
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/silip.yml
+
+permissions:
+  contents: write
+  actions: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  silip:
+    name: Kunin ang mga tapos na
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Kunin at i-save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh run list --workflow boses.yml --limit 1 --json databaseId -q '.[0].databaseId')
+          gh run download "$run" -p 'linya-*' -D bago || true
+          mkdir -p boses
+          find bago -name '*.mp3' -exec cp -t boses {} + || true
+          python3 - <<'E'
+          import glob, json
+          found = {}
+          for f in sorted(glob.glob('bago/*/suri-*.json')):
+              found.update(json.load(open(f)))
+          json.dump(found, open('suri-silip.json', 'w'), ensure_ascii=False, indent=1)
+          print(len(found), 'linya')
+          E
+          bash itabi.sh 'Silip: mga linyang tapos na' boses suri-silip.json
